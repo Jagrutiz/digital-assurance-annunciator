@@ -1,63 +1,66 @@
-# Digital Assurance — Automated Testing for Next-Gen Annunciator Products
+# Digital Assurance: AI-Driven Automated Testing for Industrial Annunciator Panels
 
-## Industry Partner
-General Industrial Controls Pvt. Ltd. (GIC), Pune
-Document Reference: 4801CON001
+Final year project built with General Industrial Controls (GIC), Pune, 2025–2026. B.E. Electronics & Telecommunication Engineering, Wadia College of Engineering, Pune (SPPU).
 
-## Project Overview
-An AI-powered automated testing framework for GIC's 8-channel
-industrial annunciator panels. Replaces manual factory acceptance
-testing with an intelligent, end-to-end automated system.
+## Overview
+
+Industrial annunciator panels are checked by hand before they leave the factory. This is slow and easy to get wrong.
+
+This project replaces that manual testing with a software system. A virtual 8-channel panel is tested automatically, and the Google Gemini API writes the test cases. Results are saved in a database and turned into PDF reports.
+
+**Estimated time saving:** a manual functional check of one 8-channel panel (setup, channel checks, button tests and writing the result sheet) takes roughly 20 to 35 minutes by my step-by-step estimate. The automated cycle runs in under half a minute, so the saving is over 95%. This is an estimate from the test steps and the code, not a formal measurement.
 
 ## Features
-- Google Gemini 1.5 Flash AI for test case generation
-- 8-channel virtual annunciator panel with real-time LED simulation
-- GIC V8.0 compatible interface (NO/NC, G1/G2, A-4 alarm sequence)
-- Jig controls: TEST, MUT, ACK, RST (JAAR-FUN18-02 matching)
-- RS485 Modbus serial communication layer
-- SQLite database logging
-- Automated GIC-branded PDF report generation
-- Industrial alarm sound system (pygame)
-- Proteus Professional + Arduino UNO hardware simulation
+
+- AI-generated test cases using the Google Gemini API
+- Virtual 8-channel annunciator panel (PyQt5) with live LED simulation
+- Support for NO/NC contacts and standard alarm sequences
+- Test jig controls: TEST, MUTE, ACK, RESET
+- SQLite logging of every test run
+- Automatic PDF test reports (ReportLab)
+- Alarm sound system (pygame)
+- Optional serial-communication simulation (RS485/Modbus style) for extending the system
 
 ## Tech Stack
-- Python 3.11
-- PyQt5 5.15.2
-- Google Gemini AI API
-- SQLite3
-- ReportLab
-- pyserial
-- pygame + numpy
-- Proteus Professional 8.13
-- Arduino UNO (ATmega328P)
 
-## Setup Instructions
+Python 3.11 · PyQt5 · Google Gemini API · SQLite3 · ReportLab · pyserial · pygame · NumPy
 
-### 1. Install dependencies
-pip install PyQt5 google-generativeai reportlab pyserial pygame numpy
+## How It Works
 
-### 2. Add your Gemini API key
-Open ai_analysis.py and replace YOUR_API_KEY_HERE with your key
-
-### 3. Run the project
-python gic_panel.py
+1. The virtual panel shows 8 channels, which behave like a real panel.
+2. The Gemini API generates test cases for the alarm behaviour.
+3. The system runs each test and records pass or fail in SQLite.
+4. A PDF report is generated from the stored results.
 
 ## Project Structure
-gic_panel.py        — Main UI and application controller
-ai_analysis.py      — Gemini AI integration
-database.py         — SQLite database operations
-report.py           — PDF report generation
-arduino_bridge.py   — Serial communication to Arduino/Proteus
-sound_manager.py    — Industrial alarm sound system
-annunciator.ino     — Arduino firmware for Proteus simulation
 
-## Standards Compliance
-- ISA-18.1 Alarm Management Standard
-- IEC 62682 Alarm Systems for Process Industries
-- GIC Process Sheet 4801CON001
-- Jig: JAAR-FUN18-02
+| File | Purpose |
+|---|---|
+| `gic_panel.py` | Main application and user interface |
+| `ai_analysis.py` | Gemini API integration for test generation |
+| `database.py` | SQLite database operations |
+| `report.py` | PDF report generation |
+| `sound_manager.py` | Alarm sound system |
+| `arduino_bridge.py` | Optional serial communication layer |
 
-## Academic Details
-Final Year Project — B.E. Electronics & Telecommunication
-Wadia College of Engineering, Pune
-Academic Year 2024-25
+## Setup
+
+1. Install the dependencies:
+   ```
+   pip install PyQt5 google-generativeai reportlab pyserial pygame numpy
+   ```
+2. Add your own Gemini API key in `ai_analysis.py`. Never upload your real key to GitHub.
+3. Run the project:
+   ```
+   python gic_panel.py
+   ```
+
+## Standards Referenced
+
+- ISA-18.1 (Alarm Management)
+- IEC 62682 (Alarm Systems for the Process Industries)
+
+## Author
+
+Jagruti Zunjarrao
+[LinkedIn](https://www.linkedin.com/in/jagruti-zunjarrao-b89b90339) · jagrutizunjarrao31@gmail.com
